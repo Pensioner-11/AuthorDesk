@@ -1,0 +1,8 @@
+dist/
+Live/
+*.bak
+*.pending
+*.log
+*.aux
+*.toc
+*.tmp

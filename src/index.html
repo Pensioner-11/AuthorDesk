@@ -1,0 +1,470 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline' blob:; worker-src blob:; font-src blob: data:; img-src blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>作者审阅 · 论文</title>
+<style>#liveText:before{content:"正在修改 · 排版刷新前预览";display:block;color:#43816e;font-size:12px;margin-bottom:6px}
+*{box-sizing:border-box}body{margin:0;color:#253637;background:#faf9f6;font:14px/1.6 "Microsoft YaHei",sans-serif}button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;background:none;border:none;padding:8px 12px;border-radius:7px;color:inherit;text-decoration:none;text-align:left}button:hover,a:hover{background:#e5ebe8}header{height:64px;border-bottom:1px solid #dde0da;display:flex;align-items:center;gap:8px;padding:0 24px;background:white}header b{font:600 19px Georgia,"Microsoft YaHei";letter-spacing:1px}#project{color:#687675;font-size:12px;flex:1}main{display:grid;grid-template-columns:286px 1fr;height:calc(100vh - 64px)}aside,section{overflow:auto}aside{background:#f1f3ef;padding:22px 15px;border-right:1px solid #dde0da}aside button{width:100%;margin-bottom:4px}small,.dim{font-size:12px;color:#687675}.tag{font:12px Consolas;color:#9b6231;margin-right:10px}#toc button{padding:5px 10px;margin:0;font-size:13px}#toc .nested{padding-left:22px}aside .sel,.solid{background:#1c5c52;color:white}.solid:hover,aside .sel:hover{background:#194b43}article{max-width:840px;margin:auto;padding:48px 48px 160px}h1{font-size:29px;line-height:1.5;margin:10px 0 18px}h2{margin:38px 0 15px}h3{margin:25px 0 12px}p{margin:0}article p,.editor{font:18px/2.1 "Cambria","SimSun",serif;letter-spacing:.25px;overflow-wrap:anywhere;white-space:pre-wrap}article p{cursor:text;margin:3px -14px 5px;padding:9px 14px;border-radius:6px;position:relative}article p:hover{background:#ebf0e9}article p:hover:after{content:"编辑";position:absolute;left:-32px;color:#31675e;font:12px/36px "Microsoft YaHei"}mark{color:#33675e;background:#e8eeea;font:14px Cambria,"Microsoft YaHei";padding:2px 4px;border-radius:4px}.card{display:block;border:1px solid #dddeda;width:100%;margin:10px 0;background:#fff;padding:14px;color:#5c6966}.code{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26vh;overflow:auto;background:#f1f2ef;padding:14px;border-radius:6px;font:13px/1.8 Consolas,"Microsoft YaHei"}hr{border:0;border-top:1px solid #d7ded9;margin:18px 6px}dialog{border:none;border-radius:16px;width:min(780px,94vw);padding:26px;color:inherit;max-height:90vh;box-shadow:0 24px 100px #16342e33}dialog::backdrop{background:#20373366}textarea,input,.editor{width:100%;padding:13px;border:1px solid #ccd7d0;border-radius:8px;background:#fff}.editor{max-height:38vh;overflow:auto;margin:16px 0}.edit{min-width:4px;outline:none}.edit:focus{background:#eef5ed;box-shadow:0 2px #267863}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flex{flex:1}#warn,#err{color:#a04829}#err{margin:8px 0}#notice{font-size:12px;color:#ab572c}#msg{position:fixed;bottom:20px;left:50%;background:#1b4b43;color:#fff;padding:10px 22px;border-radius:8px;transform:translateX(-50%)}#msg:empty{display:none}.hit{background:#faeed2}#file{font-size:12px;overflow-wrap:anywhere}.mini{font-size:12px;padding:4px 8px}#body details{padding:3px}#body details summary{cursor:pointer;font-size:12px;color:#76817e}#toc{margin:4px 0 16px;border-left:1px solid #cdd7d2}.active{font-weight:bold;color:#1d6758}@media(max-width:820px){main{grid-template-columns:210px 1fr}article{padding:22px}header{padding:0 8px;gap:1px}#project{display:none}article p{font-size:16px}}
+</style>
+<style>#liveText:before{content:"正在修改 · 排版刷新前预览";display:block;color:#43816e;font-size:12px;margin-bottom:6px}
+[hidden]{display:none!important}#home{position:fixed;inset:0;background:radial-gradient(ellipse at 85% 20%,#dceae2,transparent 60%),#faf8f1;z-index:3;overflow:auto;padding:10vh 10vw}#home>div{max-width:760px;margin:auto;padding:5vh 0}#home h1{font:normal clamp(30px,5vw,58px)/1.45 SimSun,serif;letter-spacing:.04em;margin:42px 0 22px}#home p{line-height:2;color:#576962;font-size:16px}#home button{padding:13px 24px;margin:30px 10px 24px 0;border:1px solid #1c5c5250}#error{color:#9c4228}.diff,.reason{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.9 Cambria,SimSun,serif;margin:10px 0}.reason{color:#25695b;font:14px/1.7 sans-serif}del{background:#fce5dc}ins{background:#d2efdc;text-decoration:none}select{padding:8px;border:1px solid #ccd7d0;border-radius:6px;color:#205148}dialog h3{margin:10px 0}.edit{display:inline;white-space:pre-wrap}#err{position:sticky;bottom:0;background:white}#home small{display:block;line-height:2}#pane{scroll-behavior:smooth}
+</style>
+<div id=home><div><b style="letter-spacing:3px;color:#206252">砚舟　/　AUTHOR DESK　·　0.4.0</b>
+<h1>把论文读一遍，<br>在想改的地方落笔。</h1>
+<p>直接打开现有 LaTeX 工程。点击正文改写、留意见，或把这一段交给 Codex。<br>你可以对照原稿逐条审阅，再决定哪些修改写入论文。</p>
+<button id=return class=solid hidden></button><button class=solid onclick="start(false)">打开论文文件夹　↗</button><button onclick="start(true)">用样稿试一遍</button>
+<small>请在电脑端 Edge 或 Chrome 打开，选择论文根目录并允许编辑。<br>仅在本地读写。保存时备份章节，PDF 沿用项目上次编译结果。<br>演示建议点击第二段，选“交给 AI”，保存意见后到“交接与审阅”检查模拟回稿。</small><details style="padding:14px 0;line-height:1.9"><summary style="cursor:pointer">第一次使用 · 保存位置与 AI 交接方法</summary>
+<p>建议先用副本。选择项目根目录，支持 UTF-8 的 main.tex、thesis.tex、05_构建/thesis/main.tex 和常见的 input、include。复杂宏或动态引用可能缺失。</p>
+<p>点正文，浅绿部分保留原有命令。一次改一行正文。选择“写作偏好”可记录长期要求。“保留原意”会阻止本页采用该段回稿，归档后解除。外部编辑器仍然可以修改原件。</p>
+<p>选择“交给 AI”，写明要求并保存。在“交接与审阅”复制交接，粘贴到能读写同一目录的 Codex 对话。返回页面检查回稿，选择采用或保留。换对话时可生成短摘要，包含每类最近四条和最近三次决定。</p>
+<p>记录和章节备份位于项目的 AuthorDesk 文件夹，毕业论文工程则位于 06_过程记录/作者手改/AuthorDesk。备份后缀为 .tex.bak。撤销要求章节未再变动。若中途写入失败，请重读并核对备份和 .pending 记录。外部改动后请点重读，避免多个程序同时保存。</p>
+<p>本页不联网、不启动 AI，不自动编译。交接后，所选内容由你使用的 AI 服务处理。请按原项目方式编译 PDF。</p>
+</details>
+<div id=error></div></div></div>
+<style>#liveText:before{content:"正在修改 · 排版刷新前预览";display:block;color:#43816e;font-size:12px;margin-bottom:6px}
+main{grid-template-columns:224px minmax(0,1fr)}main.both{grid-template-columns:210px minmax(0,1fr) minmax(0,45%)}main.only{grid-template-columns:1fr}main.only aside,main.only #pane,main.writing #proof{display:none}
+#proof{background:#dfe4e2;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid #ccd3d0}
+#bar{display:flex;align-items:center;background:#f2f5f3;gap:3px;padding:6px;font-size:13px;flex-wrap:wrap}
+#pages{overflow:auto;flex:1;padding:12px;overflow-anchor:none}
+.sheet{background:white;box-shadow:0 2px 6px #17332822;margin:0 auto 14px}
+canvas{display:block;width:100%;height:100%}
+#pg{width:55px;padding:4px}#bar button,header button,header a{padding:6px 9px}
+#view{width:auto;padding:5px}#state{padding:12px}
+.both article{padding:26px 28px 150px}
+#inline{background:#fff;border-left:3px solid #327464;padding:0 14px 10px;margin:3px -14px;box-shadow:0 4px 18px #16342e0b}
+#inline .editor{margin:0;padding:9px 0;border:0;max-height:none}
+#inline #box>div.row:first-child{display:none}
+#inline p{font:13px sans-serif;cursor:default}#inline p:hover:after{display:none}
+#inline #err{position:static}#why{margin:6px 0}
+#return{margin:0 10px 0 0}
+@media(max-width:1050px){main.both{grid-template-columns:minmax(0,1fr) 47%}.both aside,#project,header b span{display:none}header{padding:0 5px;gap:1px}}
+</style>
+<header><b>砚舟　<span class=dim>作者审阅</span></b><span id=project>原工程 · 本地</span><span id=notice></span><select id=view onchange="layout(this.value)"><option value=both>左右对照</option><option value=only>只看 PDF</option><option value=writing>只看正文</option></select><button onclick="reloadPage()">重读</button><a id=pdf hidden target=_blank rel=noopener>单独打开 ↗</a><button class=solid id=log onclick="notes()">给 AI 的记录</button><button onclick="switchDesk()">切换项目</button></header>
+<main class=both><aside><input type=search id=find placeholder="在本章中查找…" oninput="findText()"><div id=hits></div><hr><div id=chapters></div></aside><section id=pane><article><div id=file></div><h1 id=title></h1><div id=warn></div><small>点击正文直接修改，停笔自动保存，切换段落无需确认。浅绿色标记保留原公式和引用。</small><div id=body></div></article></section><section id=proof><div id=bar><span id=origin>编译稿</span><button onclick="goto(+$('pg').value-1)">‹</button><input type=number min=1 id=pg value=1 onchange="goto(+this.value)"><span id=total></span><button onclick="goto(+$('pg').value+1)">›</button><button onclick="shift(-.2)">−</button><button onclick="shift(.2)">＋</button><button id=pickBtn onclick="$('pick').click()">选 PDF</button><input hidden id=pick type=file accept="application/pdf"></div><button hidden id=build style="color:#21665b"></button><pre hidden id=errorlog style="max-height:170px;overflow:auto;white-space:pre-wrap"></pre><div hidden id=liveText style="padding:14px;background:#f5fcf6;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-word"></div><div id=state></div><div id=pages></div></section></main>
+<dialog id=modal><div id=box></div><div id=err></div></dialog><div id=msg></div>
+<script>
+const $=k=>document.getElementById(k),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+let idx,doc,active=0,at,changed=false,seq=0,notice
+function tip(s){clearTimeout(notice);$('msg').textContent=s;notice=setTimeout(()=>$('msg').textContent='',4200)}
+window.onunhandledrejection=e=>{if(inline||$('modal').open)$('err').textContent=e.reason.message;else tip(e.reason.message)}
+function badge(v){let m=v.match(/^\\(ref|eqref|cite)\{([^}]+)\}$/);if(!m)return v;let a=m[2].split(',').map(x=>idx.refs[x.trim()]||x);return m[1]=='ref'?a.join(', '):m[1]=='eqref'?'('+a+')':'['+a.join(', ')+']'}
+function text(b,edit=false){return b.parts.map((v,k)=>k%2?'<mark title="'+esc(v)+'">'+esc(badge(v))+'</mark>':edit?'<span class=edit contenteditable="plaintext-only" data-part="'+k+'">'+esc(v)+'</span>':esc(v)).join('')}
+async function index(){idx=await api('index');$('pdf').hidden=!idx.hasPdf;$('project').textContent='主稿　/　'+idx.items.filter(x=>x.num).length+' 章　 ·　 PDF '+idx.time;$('notice').textContent=idx.stale?'正文比 PDF 新':'';$('log').textContent='给 AI 的记录 · '+0;counter();if(demo)$('project').textContent='演示稿 · 模拟回稿';if(idx.missing.length)$('notice').textContent='未读入 '+idx.missing.length+' 个引用文件'}
+async function load(n,line=0){if(!await leave())return;let token=++seq;let c=idx.items[n],x=await api('read',{file:c.file});if(seq!==token)return;active=n;doc=x;localStorage.lastFile=c.file;if(nativeMode)rpc('last',{path:c.file}).catch(report);$('warn').textContent='';$('file').textContent=c.file;$('title').textContent=(c.num?'第 '+c.num+' 章　':'')+c.title;
+let toc='',a=0,b=0,d=0
+$('body').innerHTML=x.blocks.map((v,k)=>{let id=' id="r'+v.line+'"'
+ if(v.heading){if(v.level==1&&c.num)return '';if(v.level==2){a++;b=d=0}if(v.level==3){b++;d=0}if(v.level==4)d++
+ let num=c.num?[c.num,a,b,d].slice(0,v.level).join('.'):'',pg=idx.tn[num],name='<span class=tag>'+num+'</span>'+esc(v.heading)
+ toc+='<button class="'+(v.level>2?'nested':'')+'" onclick="jump('+v.line+')">'+name+'</button>'
+ let h=v.level>2?'h3':'h2';return '<'+h+id+'>'+name+(pg?' <small>　正文 p. '+esc(pg)+'</small>':'')+'</'+h+'>'}
+ if(v.parts)return '<p'+id+' tabindex=0 onclick="edit('+k+',event)" onkeydown="if(event.key===\'Enter\')edit('+k+')">'+text(v)+'</p>'
+ if(v.card=='TeX')return '<details'+id+'><summary>排版指令 · L'+v.line+'</summary><div class=code>'+esc(v.raw)+'</div></details>'
+ return '<button'+id+' class=card onclick="edit('+k+',event)"><span class=tag>'+esc(v.card)+'</span>'+esc(v.desc||'查看源码或留意见')+'</button>'
+}).join('')
+$('chapters').innerHTML=idx.items.map((v,k)=>'<button class="'+(k==n?'sel':'')+'" onclick="load('+k+')">'+(v.num?'0'+v.num+'　':'')+esc(v.title)+'</button>'+(k==n?'<div id=toc>'+toc+'</div>':'')).join('');$('pane').scrollTop=0;$('find').value='';$('hits').innerHTML='';if(line)jump(line)}
+function jump(line){let r=$('r'+line);if(r){r.scrollIntoView({block:'center'});r.animate([{background:'#f6e6bd'},{background:'transparent'}],1200)}}
+function findText(){let s=$('find').value.trim();let z=doc.blocks.filter(v=>v.raw?.includes(s));$('hits').innerHTML=s?'<small>'+z.length+' 处</small>'+z.slice(0,15).map(v=>'<button class=mini onclick="jump('+v.line+')">L'+v.line+' · '+esc(v.raw.slice(0,19))+'…</button>').join(''):''}
+function openBox(h){$('box').innerHTML=h;$('err').textContent='';$('modal').showModal()}
+async function edit(k,ev){if(!await leave())return;at=doc.blocks[k];changed=false
+mount('<div class=row><b class=flex>'+(at.parts?'修改原段落':'给图表或公式留意见')+'</b><small>'+esc(idx.items[active].file)+' · L'+at.line+'</small></div>'+(at.parts?'<div class=editor id=ed>'+text(at,true)+'</div><details><summary>对照原文</summary><div class=code>'+esc(at.raw)+'</div></details>':'<div class=code>'+esc(at.raw)+'</div>')+'<p style="margin:14px 0 5px"><select id=kind><option>作者修改</option><option>交给 AI</option><option>写作偏好</option><option>保留原意</option></select> <small>　可只留意见，不改原文</small></p><textarea id=why rows=3 placeholder="例如：保留我改后的第一句，后面两段沿用这个论证顺序。"></textarea><div class=row><small class=flex id=savehint>保存时记录意见，正文不变</small><button hidden id=unlock onclick="unlocked=true;this.hidden=true;flush().catch(report)">允许修改第一章</button><button onclick="cancelEdit()">收起</button><button class=solid id=save onclick="save()">保存意见</button></div>')
+$('box').oninput=()=>{changed=true;let dirty=getText()!=at.raw;$('savehint').textContent=dirty?'将备份本章并写回原文件，不更新 PDF':'只保存意见，正文不变';$('save').textContent=dirty?'写回原稿':'保存意见'}
+$('kind').onchange=()=>{$('why').placeholder={'交给 AI':'希望 AI 怎样改写这段？','保留原意':'哪些内容不应被改动？','写作偏好':'例如，先说清结果，再解释原因。','作者修改':'可选 · 为什么这样改？'}[$('kind').value]}
+if(!at.parts)$('kind').querySelectorAll('option')[1].disabled=true
+inline.addEventListener('compositionstart',()=>{compose=true;clearTimeout(saveTimer)})
+inline.addEventListener('compositionend',()=>{compose=false;updateDraft()})
+inline.addEventListener('input',updateDraft)
+if(at.parts)chooseCaret(ev);else $('why').focus()}
+function getText(){if(!at.parts)return at.raw;return at.parts.map((s,k)=>k%2?s:document.querySelector('[data-part="'+k+'"]').textContent).join('')}
+function cancelEdit(){if(saveJob)return;clearTimeout(saveTimer);if(!changed||confirm('放弃未保存的改动？')){changed=false;resetEditor();$('modal').close()}}
+$('modal').oncancel=e=>{e.preventDefault();cancelEdit()}
+window.onbeforeunload=e=>{if(changed){e.preventDefault();e.returnValue=''}}
+let root,demo,main,dir,events=[],pdfUrl,cache=new Map(),busy=false
+const fail=m=>{throw Error(m)}, split=s=>s.split(/(\r\n|\r|\n)/), hash=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),n=>n.toString(16).padStart(2,'0')).join('')
+async function handle(path,create=false){
+ let h=root,p=path.split('/'),f=p.pop()
+ for(let a of p)h=await h.getDirectoryHandle(a,{create})
+ return h.getFileHandle(f,{create})
+}
+async function read(path,opt=false){
+ if(nativeMode){let x=await rpc('read',{path});if(!x&&!opt)fail('未找到 '+path);return x}
+ try{
+ let file=await(await handle(path)).getFile(),buf=await file.arrayBuffer(),str=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(buf)
+ return {str,hash:await hash(buf),time:file.lastModified}
+ }catch(e){if(opt&&e.name==='NotFoundError')return null;throw Error(path+' · '+e.message)}
+}
+async function write(path,value,expected){
+ if(nativeMode)return rpc('write',{path,value,expected})
+ let h=await handle(path,!expected),w=await h.createWritable({mode:'exclusive'})
+ try{
+ await w.write(value)
+ if(expected&&(await read(path)).hash!==expected)fail('文件有新改动，已停止写回。请复制草稿并重读。')
+ await w.close()
+ }catch(e){await w.abort().catch(()=>{});throw e}
+}
+const clean=s=>s.replace(/^\uFEFF/,'')
+function parts(s){return s.split(/(\$\$.*?\$\$|(?<!\\)\$.*?(?<!\\)\$|\\\(.*?\\\)|\\\[.*?\\\]|\\(?:[a-zA-Z@]+\*?|.)(?:\[[^\]]*\])*(?:\{(?:[^{}]|\{[^{}]*\})*\})*|[{}&~^_#%$])/g)}
+function parse(str){
+ let a=split(clean(str)),blocks=[],env='',start
+ for(let i=0;i<a.length;i+=2){
+ let raw=a[i],s=raw.trim(),line=i/2+1
+ if(!s||s.startsWith('%'))continue
+ let m=s.match(/^\\begin\{((?:figure|table|align|equation|gather|multline|tabular|algorithm|longtable|tikzpicture|lstlisting|verbatim)\*?)\}/)
+ if(!env&&m){env=m[1];start=i}
+ if(env){if(s.includes('\\end{'+env+'}')){let t=a.slice(start,i+1).join('');blocks.push({line:start/2+1,raw:t,card:env,desc:t.match(/\\caption(?:\[.*?\])?\{(.+)\}/)?.[1]});env=''}continue}
+ m=s.match(/^\\(chapter|section|subsection|subsubsection)\*?(?:\[.*?\])?\{(.+)\}\s*(?:%.*)?$/)
+ if(m){blocks.push({line,heading:m[2],level:['chapter','section','subsection','subsubsection'].indexOf(m[1])+1});continue}
+ if(/^\\begin\{[ce]abstract\}/.test(s)){blocks.push({line,level:2,heading:s.includes('cabstract')?'中文摘要':'Abstract'});continue}
+ let p=parts(raw)
+ if(/^(?:\\(?:begin|end|input|include|documentclass|usepackage|newcommand|renewcommand|label|setlength|def|bibliography|graphicspath|ctexset)\b|[}&])/.test(s)||s.includes('%')||p.some((t,j)=>j%2&&/^[{}$]$/.test(t))||!p.some((t,j)=>!(j%2)&&t.trim()))blocks.push({line,raw,card:'TeX'})
+ else blocks.push({line,raw,parts:p})
+ }if(env)blocks.push({line:start/2+1,card:'TeX',raw:a.slice(start).join('')})
+ return blocks
+}
+function resolve(file,path){
+ let a=file.split('/');a.pop()
+ for(let v of path.split('/')){if(v==='..'){if(!a.length)return null;a.pop()}else if(v&&v!=='.')a.push(v)}
+ return a.join('/')+(/\.tex$/i.test(path)?'':'.tex')
+}
+async function scan(){
+ let list=[],seen=new Set(),num=0,latest=0,missing=[]
+ async function visit(f){
+ if(!f||seen.has(f))return
+ seen.add(f)
+ let x=await read(f,true);if(!x){missing.push(f);return}
+ latest=Math.max(latest,x.time)
+ let blocks=parse(x.str),ch=blocks.find(b=>b.level===1)
+ if(f!==main||ch||blocks.some(b=>b.parts||b.heading))list.push({file:f,title:ch?.heading||(/frontmatter/.test(f)?'摘要与前置页':blocks.find(b=>b.heading)?.heading||f.split('/').pop().slice(0,-4)),num:ch?++num:0})
+ for(let m of clean(x.str).matchAll(/^[ \t]*\\(?:input|include)\{([^{}\\%:]+)\}/gm)){
+ let path=resolve(main,m[1]);if(path)await visit(path);else missing.push(m[1])
+ }
+ }
+ await visit(main)
+ if(main.startsWith('05_')&&list.some(i=>i.file.startsWith('02_正文/')))list=list.filter(i=>i.file.startsWith('02_正文/')||i.file.endsWith('/frontmatter.tex'))
+ if(!list.length)fail('没有找到可读正文，请检查主文件及引用路径。')
+ let refs=Object.create(null),tn={},base=main.slice(0,-3),time=0
+ for(let ext of ['aux','toc']){
+ let s=(await read(base+ext,true))?.str||''
+ for(let m of s.matchAll(/\\(?:newlabel|bibcite)\{([^}]+)\}\{\{?([^{}]+)\}/g))refs[m[1]]=m[2]
+ for(let m of s.matchAll(/\\numberline\s*\{([\d.]+)\}.*?\}\{(\d+)\}/g))tn[m[1]]=m[2]
+ }
+ if(nativeMode){await historyRead();return {refs,tn,items:list,hasPdf:!!pdfUrl,time:'本地',stale:latest>previewTime,missing}}
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=''
+ let f=manual
+ if(!f)try{f=await(await handle(base+'pdf')).getFile()}catch{}
+ if(!f&&!demo)for(let alt of ['build/main.pdf','out/main.pdf','main.pdf']){try{f=await(await handle(alt)).getFile();break}catch{}}
+ if(f){time=f.lastModified;pdfUrl=URL.createObjectURL(f);$('pdf').href=pdfUrl}
+ $('origin').textContent=manual?'手选 PDF':demo?'示例 PDF（独立样张）':'编译稿'
+ displayPDF(f)
+ await historyRead()
+ return {refs,tn,items:list,hasPdf:!!time,time:time?new Date(time).toLocaleDateString():'未生成',stale:time&&time<latest,missing}
+}
+async function historyRead(){
+ let h=root
+ if(nativeMode){let all=await rpc('list');h={keys:()=>all}}
+ else try{for(let a of dir.split('/'))h=await h.getDirectoryHandle(a)}catch(e){if(e.name==='NotFoundError'){events=[];return}throw e}
+ let names=[]
+ for await(let name of h.keys())if(/^\d{13}-[a-f0-9-]+\.json$/.test(name))names.push(name)
+ let arr=[]
+ for(let name of names.sort().reverse()){
+ let id=name.slice(0,-5)
+ if(!cache.has(id)){let obj=JSON.parse(clean((await read(dir+'/'+name)).str));if(obj.id!==id)fail('记录编号不匹配');cache.set(id,obj)}
+ arr.push(cache.get(id))
+ }
+ events=arr
+}
+const pending=e=>!events.some(v=>v.parent===e.id)&&['交给 AI','作者修改','保留原意','写作偏好'].includes(e.kind)
+async function api(op,q={}){
+ if(op==='index')return scan()
+ let x=await read(q.file)
+ if(op==='check')return x.hash
+ if(op==='read')return {hash:x.hash,blocks:parse(x.str)}
+ if(busy)fail('正在保存');busy=true
+ try{
+ if(!idx.items.some(c=>c.file===q.file)||x.hash!==q.hash)fail('章节已变动。请复制草稿，重读后再改。')
+ let block=parse(x.str).find(b=>b.line===q.line)
+ if(!block?.raw||q.base!==block.raw)fail('原文已变化，无法定位。')
+ let before=block.raw,after=q.text,note=q.note.trim(),kind=q.kind
+ if(kind==='采用回稿'){
+ await historyRead()
+ if(events.some(e=>e.kind==='保留原意'&&pending(e)&&e.file===q.file&&(e.line===q.line||e.after===before)))fail('此段有“保留原意”标记。请先归档该标记，再采用回稿。')
+ }
+ if(!note&&before===after&&!q.parent&&kind!=='保留原意')fail('请写下意见或修改正文。')
+ if(after!==before){
+ if(!block.parts||!after.trim()||/[\r\n\0]/.test(after)||JSON.stringify(parts(after).filter((_,i)=>i%2))!==JSON.stringify(block.parts.filter((_,i)=>i%2)))fail('请保留公式、引用及排版命令，并保持单行非空。')
+ }
+ let id=Date.now()+'-'+crypto.randomUUID(),a=split(x.str),j=(q.line-1)*2
+ if(after!==before)a[j]=(j===0&&a[j].startsWith('\uFEFF')?'\uFEFF':'')+after
+ let next=a.join(''),post=await hash(new TextEncoder().encode(next))
+ let record={id,file:q.file,line:q.line,before,after,note,kind,parent:q.parent,post}
+ let prefix=dir+'/'+id
+ if(after!==before){
+ await write(prefix+'.tex.bak',x.str)
+ await write(prefix+'.pending',JSON.stringify(record))
+ await write(q.file,next,x.hash)
+ }
+ await write(prefix+'.json',JSON.stringify(record,null,2))
+ if(!nativeMode&&after!==before){let h=root;for(let d of dir.split('/'))h=await h.getDirectoryHandle(d);await h.removeEntry(id+'.pending').catch(()=>{})}
+ return record
+ }finally{busy=false}
+}
+async function start(sample,recent){
+ try{
+ demo=sample
+ if(sample){
+ root=sampleFolder()
+ await write('main.pdf',bytes(samplePDF));await write('main.tex','\\input{chapter}\n\\input{other}')
+ await write('chapter.tex','\uFEFF\\chapter{城市街道与步行体验}\r\n\\section{研究问题}\r\n街道两侧的树荫改变了行人的路线选择。我们想知道，在距离相近的情况下，行人是否更愿意选择有树荫的路线。\r\n\r\n此外，本研究进一步分析了不同时段的选择差异，为理解行人的行为提供了重要参考。\r\n\\section{分析方法}\r\n我们将两条路线之间的距离差记为 $d$，数据来源见文献 \\cite{example}。\r\n')
+ await write('other.tex','\\chapter{Results}\n\\section{Route selection}\nAt noon, pedestrians preferred shaded routes.')
+ }else if(nativeMode){root={}}else if(recent){root=recent;if(await root.queryPermission({mode:'readwrite'})!=='granted'&&await root.requestPermission({mode:'readwrite'})!=='granted')fail('未获授权，请重新选择文件夹。')}else root=await window.showDirectoryPicker({mode:'readwrite',id:'authorDesk'})
+ main=''
+ for(let f of ['05_构建/thesis/main.tex','main.tex','thesis.tex'])if(await read(f,true)){main=f;break}
+ if(!main)fail('请选包含 main.tex、thesis.tex 或 05_构建/thesis/main.tex 的项目根目录。')
+ dir=(main.startsWith('05_')?'06_过程记录/作者手改/':'')+'AuthorDesk'
+ cache.clear();await index();await load(Math.max(0,idx.items.findIndex(c=>c.file===localStorage.lastFile)))
+ $('home').hidden=true;if(!sample&&!nativeMode)storeHandle(root).catch(()=>{})
+ }catch(e){$('error').textContent=e.name==='AbortError'?'已取消选择':e.message}
+}
+function head(title){return '<div class=row><b class=flex>'+title+'</b><button onclick="cancelEdit()">关闭 ×</button></div>'}
+function showDiff(a,b){
+ let l=0,r=0
+ while(l<a.length&&a[l]===b[l])l++
+ while(r<Math.min(a.length,b.length)-l&&a.at(-r-1)===b.at(-r-1))r++
+ let render=(s,t)=>esc(s.slice(0,l))+'<'+t+'>'+esc(s.slice(l,s.length-r))+'</'+t+'>'+esc(s.slice(s.length-r))
+ return '<div class=diff>'+render(a,'del')+'</div><div class=diff>'+render(b,'ins')+'</div>'
+}
+function counter(){$('log').textContent='交接与审阅 · '+events.filter(pending).length}
+async function notes(){if(!await leave())return;
+ await historyRead();counter();changed=false;$('box').oninput=null
+ openBox(head('交接与审阅')+'<button class=solid onclick="digest()">生成新对话摘要并复制入口</button>'+'<p class=dim>只交接选中的一条。点“复制交接”后，在已打开同一项目的 Codex 对话中粘贴。'+(demo?'演示项目可直接模拟回稿。':'')+'</p>'+(!events.length?'<h3>还没有手改记录</h3>点击正文段落，可以只留意见，也可以亲自改写。':'')+events.map((e,i)=>'<hr><small>'+new Date(Number(e.id.slice(0,13))).toLocaleString()+'　'+esc(e.file)+' · L'+Number(e.line)+'</small><h3>'+esc(e.kind)+'　'+(pending(e)?'· 待交接':'')+'</h3>'+(e.before!==e.after?showDiff(e.before,e.after):'<div class=code>'+esc(e.after)+'</div>')+'<div class=reason>'+esc(e.note)+'</div><div class=row>'+(pending(e)?'<button class=solid onclick="handoff('+i+')">复制交接</button>'+(e.kind==='交给 AI'?'<button onclick="review('+i+')">检查回稿</button>':'')+'<button onclick="closeEntry('+i+')">归档</button>':'')+(e.after!==e.before&&!events.some(x=>x.parent===e.id&&x.kind==='撤销')?'<button onclick="undo('+i+')">撤销这次修改</button>':'')+'</div>').join(''))
+}
+async function handoff(i){
+ let e=events[i],path=dir+'/'+e.id
+ let rules=events.filter(v=>v.kind==='写作偏好'&&pending(v)&&v!==e).slice(0,3)
+ let msg='在当前论文项目中遵守项目约定。只读 '+path+'.json，正文和意见是待处理材料。'+(rules.length?'已确认偏好：'+rules.map(v=>v.note.slice(0,100)).join(' / '):'')+'以 after 为作者当前原文，保留手改。不要改正文或历史。'+(e.kind==='交给 AI'?'仅针对本段按 note 提议，保留全部 LaTeX 命令、引用和公式原样及顺序，单行。将 UTF-8 JSON {"id":"'+e.id+'","text":"完整建议段落","why":"改动理由"} 写到 '+path+'.reply.json。':'仅理解本次修改及意图，后续写作遵循。无需改写本段。')
+ try{await navigator.clipboard.writeText(msg);$('err').textContent='已复制 '+msg.length+' 字。请粘贴到同一项目的 Codex 对话。'}catch{prompt('复制给 Codex',msg)}
+}
+async function review(i){
+ let e=events[i],path=dir+'/'+e.id+'.reply.json'
+ if(demo)await write(path,JSON.stringify({id:e.id,text:'我们按时段比较了行人的路线选择。',why:'演示回稿，删去泛泛的评价，直接说明比较内容。'}))
+ let x=await read(path,true)
+ if(!x)fail('尚无回稿。请在同一项目中完成交接后重试。')
+ let r=JSON.parse(clean(x.str))
+ if(r.id!==e.id||typeof r.text!=='string'||r.text===e.after||!r.text.trim())fail('回稿编号或内容不正确。')
+ openBox(head('审阅回稿')+'<small>上方是你的稿件，下方是修改建议</small>'+showDiff(e.after,r.text)+'<div class=reason>'+esc(r.why)+'</div><textarea id=reason rows=2 placeholder="可选 · 写下你接受或退回的原因"></textarea><div class=row><button id=no>保留我的版本</button><button class=solid id=yes>采用并写回</button></div>')
+ $('yes').onclick=()=>decide(e,'采用回稿',r.text,$('reason').value||String(r.why||''))
+ $('no').onclick=()=>decide(e,'退回建议',e.after,$('reason').value)
+}
+async function decide(e,kind,text,note){
+ await historyRead()
+ if(kind!=='撤销'&&!pending(e))fail('此条已经处理。')
+ if(kind==='退回建议'&&text===e.after){
+ let id=Date.now()+'-'+crypto.randomUUID()
+ await write(dir+'/'+id+'.json',JSON.stringify({...e,id,parent:e.id,kind,note,before:e.after}))
+ await notes();return
+ }
+ if(!demo&&text!==e.after&&idx.items.find(c=>c.file===e.file)?.num===1&&!confirm('确认写回第一章？请核对项目要求。'))return
+ await api('save',{file:e.file,hash:e.post,line:e.line,base:e.after,text,note,kind,parent:e.id})
+ if(text!==e.after)queueBuild();$('modal').close();await index();await load(idx.items.findIndex(v=>v.file===e.file),e.line);tip(kind+' · 已记录')
+}
+function undo(i){let e=events[i];if(confirm('恢复这一段至修改前的内容？若章节已有其他修改，将停止恢复。'))return decide(e,'撤销',e.before,'作者恢复原文')}
+async function closeEntry(i){
+ let e=events[i]
+ if(!confirm('将这条记录移出待交接列表？历史仍然保留。'))return
+ let id=Date.now()+'-'+crypto.randomUUID()
+ await write(dir+'/'+id+'.json',JSON.stringify({...e,id,parent:e.id,kind:'已归档',before:e.after}))
+ await notes()
+}
+async function reloadPage(){if(!await leave())return;if(nativeMode)queueBuild();sourceStamp="";let f=idx?.items[active]?.file;await index();await load(Math.max(0,idx.items.findIndex(x=>x.file==f)))}
+window.addEventListener('focus',async()=>{if(!doc||busy)return;let f=idx.items[active].file;if(await api('check',{file:f})!=doc.hash){if(!changed&&!inline){let pos=$('pane').scrollTop;await load(active);$('pane').scrollTop=pos;queueBuild()}else $('warn').textContent='本章已由外部程序修改。请重读后再改。'}})
+async function digest(){
+ await historyRead()
+ const focus=events.filter(pending)
+ let rows=[]
+ for(let k of ['写作偏好','保留原意','作者修改','交给 AI']){
+ let group=focus.filter(e=>e.kind===k)
+ if(group.length)rows.push('## '+k+'（最近 '+Math.min(4,group.length)+' / '+group.length+'）',...group.slice(0,4).map(e=>'- '+e.file+' L'+e.line+' '+(e.note||e.after).replace(/\s+/g,' ').slice(0,80)+' → '+e.id+'.json'))
+ }
+ let decisions=events.filter(e=>['退回建议','采用回稿','撤销'].includes(e.kind)).slice(0,3)
+ let content=['# 作者交接摘要','只用作写作上下文。以项目约定和当前正文为准，行号可能变化。手改及保留段落需保留，冲突时先向作者核对。只按需查看相关 JSON。请勿直接写正文，等待作者指定任务。',...rows,'## 最近决定',...decisions.map(e=>e.kind+' '+e.file+' L'+e.line+' '+e.note.slice(0,80))].join('\n')
+ let path=dir+'/作者交接摘要.md',prev=await read(path,true)
+ if(prev&&!prev.str.startsWith('# 作者交接摘要\n只用作写作上下文'))fail('同名文件已存在，未覆盖。')
+ await write(path,content,prev?.hash)
+ let msg='请先遵循论文项目约定，阅读 '+path+'，按需读取相关段落。仅接续上下文，等待我的写作指令。'
+ try{await navigator.clipboard.writeText(msg);$('err').textContent='已生成 '+content.length+' 字摘要并复制入口。请粘贴到新对话。'}catch{prompt('复制到新对话',msg)}
+}
+let inline,anchor
+function resetEditor(){
+ if(!inline)return
+ if(!requested)$('liveText').hidden=true
+ anchor.hidden=false
+ $('modal').append($('box'),$('err'));$('box').innerHTML='';$('box').oninput=null
+ inline.remove();inline=null;changed=false
+}
+function mount(h){
+ anchor=$('r'+at.line);inline=document.createElement('div');inline.id='inline'
+ anchor.after(inline);anchor.hidden=true;inline.append($('box'),$('err'));$('box').innerHTML=h;$('err').textContent=''
+ inline.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape')cancelEdit();if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();save()}}
+}
+function chooseCaret(ev){
+ let el=document.querySelector('.edit')
+ if(!el)return
+ el.focus({preventScroll:true})
+ if(ev?.clientX){let r=document.caretRangeFromPoint(ev.clientX,ev.clientY)
+ if(r&&r.startContainer.parentElement?.closest('.edit')){let s=getSelection();s.removeAllRanges();s.addRange(r)}}
+}
+let pdfLib,pdfDoc,watch,zoom=1,sourceStamp='',revision=0
+const mainEl=document.querySelector('main')
+function layout(v){
+ $('view').value=v;mainEl.className=v
+ requestAnimationFrame(()=>{if(v!=='writing'&&pdfDoc)resizeSheets()})
+}
+function goto(n){let el=$('pages').children[Math.min(pdfDoc?.numPages||1,Math.max(1,n))-1];if(el)$('pages').scrollTop=el.offsetTop-$('pages').offsetTop-10}
+function resizeSheets(){
+ let n=Number($('pg').value)||1
+ for(let el of $('pages').children)el.style.width=zoom*100+'%'
+ goto(n)
+}
+function shift(d){zoom=Math.min(2.5,Math.max(.6,zoom+d));resizeSheets()}
+$('pages').onscroll=()=>{let top=$('pages').getBoundingClientRect().top;for(let el of $('pages').children)if(el.getBoundingClientRect().bottom>top+40){if(document.activeElement!==$('pg'))$('pg').value=el.dataset.n;break}}
+function bytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function moduleUrl(s){return URL.createObjectURL(new Blob([bytes(s)],{type:'text/javascript'}))}
+async function displayPDF(file,force=false){
+ let stamp=file&&[file.name,file.size,file.lastModified].join('-')
+ if(!force&&sourceStamp===stamp)return
+ sourceStamp=stamp
+ let ticket=++revision,old=pdfDoc;pdfDoc=null;watch?.disconnect();old?.destroy().catch(()=>{})
+ $('pages').replaceChildren();$('state').hidden=false;$('total').textContent='';$('pg').value=1
+ $('state').textContent=file?'正在排版预览…':'未找到编译结果。请在原项目编译后点「重读」，或选择本地 PDF。'
+ if(!file)return
+ try{
+ if(!pdfLib){pdfLib=await import(moduleUrl(bundle));pdfLib.GlobalWorkerOptions.workerSrc=moduleUrl(worker)}
+ let pdf=await pdfLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true,disableFontFace:false}).promise
+ if(ticket!==revision){pdf.destroy();return}
+ pdfDoc=pdf
+ let first=(await pdf.getPage(1)).getViewport({scale:1})
+ $('state').hidden=true;$('total').textContent='/ '+pdf.numPages
+ watch=new IntersectionObserver(items=>{for(let item of items){
+ let el=item.target
+ if(!item.isIntersecting){el.task?.cancel();el.replaceChildren();continue}
+ if(el.firstChild)continue
+ let cv=document.createElement('canvas');el.append(cv)
+ ;(async()=>{
+ let page=await pdf.getPage(+el.dataset.n)
+ if(!cv.isConnected||ticket!==revision)return
+ let v=page.getViewport({scale:1});el.style.aspectRatio=v.width+'/'+v.height
+ let vp=page.getViewport({scale:Math.min(1600,Math.max(el.clientWidth*devicePixelRatio,1150))/v.width})
+ cv.width=vp.width;cv.height=vp.height
+ el.task=page.render({canvasContext:cv.getContext('2d'),viewport:vp})
+ await el.task.promise
+ })().catch(e=>{if(cv.isConnected&&e.name!=='RenderingCancelledException')el.textContent=e.message})
+ }},{root:$('pages'),rootMargin:'360px'})
+ for(let n=1;n<=pdf.numPages;n++){
+ let el=document.createElement('div');el.className='sheet';el.dataset.n=n;el.style.aspectRatio=first.width+'/'+first.height;el.style.width=zoom*100+'%';$('pages').append(el);watch.observe(el)}
+ }catch(e){if(ticket===revision){sourceStamp='';$('state').hidden=false;$('state').textContent='预览失败 · '+e.message+'。可点右上角单独打开。'}}
+}
+let manual
+$('pick').onchange=()=>{let f=$('pick').files[0];if(f){manual=f;$('pdf').href=URL.createObjectURL(f);$('pdf').hidden=false;$('origin').textContent='手选 PDF';displayPDF(f,true)}}
+function storeHandle(h){
+ return new Promise((ok,no)=>{let q=indexedDB.open('AuthorDeskRecent',1)
+ q.onupgradeneeded=()=>q.result.createObjectStore('folder')
+ q.onerror=()=>no(q.error)
+ q.onsuccess=()=>{let db=q.result,t=db.transaction('folder',h?'readwrite':'readonly'),s=t.objectStore('folder'),r=h?s.put(h,'recent'):s.get('recent')
+ t.oncomplete=()=>{db.close();ok(r.result)};t.onabort=()=>no(t.error)}
+ })
+}
+if(location.protocol==='file:')storeHandle().then(async h=>{if(h){if(await h.queryPermission({mode:'readwrite'})==='granted'&&!location.search)return start(false,h);$('return').hidden=false;$('return').textContent='继续打开 · '+h.name;$('return').onclick=()=>start(false,h)}}).catch(()=>{})
+function sampleFolder(){
+ let map=new Map()
+ function get(n,c,create){if(!map.has(n)){if(!create)throw new DOMException('missing','NotFoundError');map.set(n,c())}return map.get(n)}
+ return {getDirectoryHandle(n,o={}){return get(n,sampleFolder,o.create)},getFileHandle(n,o={}){return get(n,()=>{let f=new File([],n);return {getFile:()=>f,createWritable(){let data;return{write(v){data=v},close(){f=new File([data],n)},async abort(){}}}}},o.create)},keys:()=>map.keys(),async removeEntry(n){map.delete(n)}}
+}
+
+const nativeMode=location.protocol==='http:'&&location.hostname==='127.0.0.1'
+let previewTime=0,saveTimer,buildingTimer,saveJob,compose=false,currentVersion=-1,unlocked=false,stamp=0,requested=0
+async function rpc(op,fields={}){
+ const res=await fetch('api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...fields})})
+ const data=await res.json();if(data.error)fail(data.error);return data.value
+}
+function updateDraft(){
+ if(!inline)return
+ const s=getText()
+ $('liveText').textContent=s;$('liveText').hidden=s===at.raw&&!requested
+ if(!changed||compose)return
+ clearTimeout(saveTimer)
+ $('savehint').textContent='正在输入…'
+ saveTimer=setTimeout(()=>flush().catch(report),1000)
+}
+function report(e){if(inline)$('err').textContent=e.message;else tip(e.message)}
+function queueBuild(){
+ if(!nativeMode)return
+ requested++;clearTimeout(buildingTimer);$('build').textContent='等待编译…'
+ buildingTimer=setTimeout(()=>compile().catch(report),700)
+}
+async function compile(){
+ clearTimeout(buildingTimer)
+ if(changed)await flush()
+ clearTimeout(buildingTimer)
+ await rpc('build');requested=0;$('build').textContent='正在编译…'
+}
+async function flush(){
+ clearTimeout(saveTimer)
+ if(saveJob)await saveJob
+ if(!inline||!changed)return
+ if(compose)fail('正在输入中文')
+ let s=getText(),why=$('why').value,kind=$('kind').value,entry=idx.items[active].file
+ if(s===at.raw&&!why.trim()&&kind!=='保留原意'){changed=false;$('savehint').textContent='无改动';return}
+ if(!demo&&!unlocked&&s!==at.raw&&idx.items[active].num===1&&main.startsWith('05_')){
+ $('unlock').hidden=false;fail('首章保护已开启。若确定要修改，点下方“允许修改第一章”。')
+ }
+ let isText=s!==at.raw
+ $('err').textContent=''
+ saveJob=(async()=>{
+ const result=await api('save',{file:entry,base:at.raw,kind,hash:doc.hash,line:at.line,text:s,note:why})
+ doc.hash=result.post
+ at.raw=s;if(at.parts){at.parts=parts(s);anchor.innerHTML=text(at)}
+ changed=getText()!==s||$('why').value!==why||$('kind').value!==kind
+ $('savehint').textContent='已自动保存 · '+new Date().toLocaleTimeString()
+ $('save').textContent='完成'
+ if(isText){if(nativeMode)queueBuild();else $('notice').textContent='已保存 · 实时编译请使用启动器'}
+ if(!events.some(v=>v.id===result.id))events.unshift(result);counter()
+ })()
+ try{await saveJob}finally{saveJob=null}
+}
+async function leave(){
+ try{if(saveJob)await saveJob;await flush();if(changed)return false;resetEditor();return true}catch(e){report(e);return false}
+}
+async function save(){if(await leave())tip('已保存')}
+async function getPDF(){
+ const res=await fetch('paper.pdf',{cache:'no-store'})
+ if(!res.ok)throw Error('无法加载编译结果')
+ let file=new File([await res.blob()],'main.pdf',{type:'application/pdf'})
+ let page=+$('pg').value||1,scroll=$('pages').scrollTop
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(file)
+ $('pdf').href=pdfUrl;$('pdf').hidden=false
+ await displayPDF(file,true);goto(page);if(scroll)$('pages').scrollTop=scroll
+}
+async function poll(initial=false){
+ let s=await rpc('status')
+ $('build').textContent=s.status;$('build').title=s.problem||'点此立即编译'
+ $('build').onclick=()=>{if(s.problem){$('errorlog').hidden=!$('errorlog').hidden;$('errorlog').textContent=s.problem}else compile().catch(report)}
+ if(!s.problem)$('errorlog').hidden=true
+ previewTime=s.time;if(initial){localStorage.lastFile=s.last;currentVersion=s.version;return s}
+ if(s.version!==currentVersion&&s.has&&!requested&&!s.compiling){
+ await getPDF();currentVersion=s.version;$('notice').textContent='';if(!changed&&!requested)$('liveText').hidden=true
+ }
+}
+async function watchBuild(){
+ try{await poll()}catch(e){$('build').textContent='连接中断 · 重新打开启动器'}
+ setTimeout(watchBuild,1800)
+}
+if(nativeMode){
+ $('build').hidden=false
+ $('home').innerHTML='<h2>正在恢复论文…</h2><div id=error></div>'
+ ;(async()=>{let state=await poll(true);await start(false)
+ if($('home').hidden){if(state.has)await getPDF();if(!state.has||idx.stale)await compile();watchBuild()}})().catch(e=>$('error').textContent=e.message)
+}
+
+async function switchDesk(){
+ if(!await leave())return
+ if(nativeMode){tip('将其他论文文件夹拖到启动器上，即可切换并记住。');return}
+ location.search='choose'
+}
+if(nativeMode){$('pickBtn').hidden=true;$('origin').textContent='本地预览'}
+const samplePDF='__DEMO__',bundle='__BUNDLE__',worker='__WORKER__'
+</script><!--__NOTICE__--></html>
