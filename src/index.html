@@ -34,8 +34,65 @@ canvas{display:block;width:100%;height:100%}
 #inline #err{position:static}#why{margin:6px 0}
 #return{margin:0 10px 0 0}
 @media(max-width:1050px){main.both{grid-template-columns:minmax(0,1fr) 47%}.both aside,#project,header b span{display:none}header{padding:0 5px;gap:1px}}
+#rev{--line:#dce5e1;--pine:#146455;--muted:#677872;width:min(1490px,97vw);height:94vh;max-height:96vh;max-width:98vw;padding:0;overflow:hidden;background:#f6f8f7;color:#1c342f;font:14px/1.6 "Microsoft YaHei",sans-serif}
+#rev[open]{display:flex;flex-direction:column}
+#rev button,#rev select,#rev input{font:inherit;line-height:1.5;width:auto;border-radius:7px;padding:7px 11px;margin:0;cursor:pointer;background:white;border:1px solid var(--line);color:#284941}
+#rev button:hover,#rev button:focus-visible{background:#e7f1ee}
+#rev button:disabled{opacity:.38;cursor:default}
+#rev .primary,#rev .primary:hover{background:var(--pine);color:#fff}
+#rev .rt,#rev .tools,#rev .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#rev .rt{padding:15px 21px;background:white;border-bottom:1px solid var(--line)}
+#rev .rt b{font-size:19px;letter-spacing:1px}
+#rev .fill{flex:1}
+#rev small,#rev .muted{font-size:12px;color:var(--muted)}
+#rev .grid{display:grid;grid-template-columns:clamp(230px,22vw,310px) minmax(0,1fr);min-height:0;flex:1}
+#rev .nav{background:white;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+#rev .filters{padding:15px 13px 10px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#rev .filters input{width:100%;cursor:text;background:#f4f7f6}
+#rev .filters select{flex:1;min-width:0;padding:6px;font-size:13px}
+#rev .filters small{width:100%}
+#revList{overflow-y:auto;padding:6px 8px 22px;scrollbar-width:thin}
+#revList button{display:block;width:100%;padding:12px;border:0;border-bottom:1px solid #eef2ef;overflow:hidden;text-align:left}
+#revList button.on{background:#e6f2ee;box-shadow:inset 3px 0 var(--pine)}
+#revList strong,#revList .cut{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#revList strong{font-size:14px;margin:5px 0 3px}
+#revList .cut{color:#60716d;font-size:12px}
+#rev .pill{font-size:11px;background:#e5f4ec;color:#12664b;border-radius:5px;padding:2px 6px;white-space:nowrap}
+#rev .p1{color:#68746f;background:#eef0ef}
+#rev .p2{color:#975e11;background:#fcf0d8}
+#revPane{min-width:0;overflow:auto;padding:0 22px 26px}
+#rev .tools{position:sticky;top:0;background:#f6f8f7;padding:14px 0;z-index:4;gap:6px}
+#rev .tools button,#rev .tools select{font-size:13px;padding:6px 9px}
+#rev .note{padding:14px 18px;border:1px solid #ecdfb9;border-radius:10px;background:#fffaf0;color:#594424;margin-bottom:16px}
+#rev .note b{color:#875810}
+#rev .note div,#rev .rbody{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+#rev .note div{margin-top:7px;max-height:23vh;overflow:auto;font-size:15px;line-height:1.8}
+#rev .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#rev .panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#rev .rh{padding:12px 16px;background:#fff6f4;border-bottom:1px solid #f0e5e2;color:#9a433a}
+#rev .rh.now{background:#e9f6ee;border-color:#d9eae3;color:#12664b}
+#rev .rbody{padding:15px 18px;font-size:16px;line-height:1.95;color:#243733}
+#rev .tex{font:13px/1.75 Consolas,monospace}
+#rev .minus{background:#ffe1da;color:#91392b;border-radius:3px}
+#rev .plus{background:#ccf1df;color:#115b43;border-radius:3px}
+#rev details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:12px 0}
+#rev summary{cursor:pointer}
+#rev .shot{display:block;width:100%;padding:8px;border:0;cursor:zoom-in}
+#rev img{width:100%;display:block}
+#rev .timeline{border-top:1px solid var(--line);padding:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#rev .empty{padding:42px 14px;text-align:center;color:var(--muted)}
+#rev .wide{grid-template-columns:1fr}
+#revZoom{padding:10px;max-width:97vw;width:fit-content;max-height:95vh}
+#revZoom img{display:block;max-width:94vw}
+#revZoom button{position:sticky;top:0;background:white}
+#rev label{font-size:13px;cursor:pointer}
+#rev input[type=checkbox]{accent-color:#146455;vertical-align:middle;margin-right:5px}
+#revBtn{background:#166556;color:white;white-space:nowrap}
+@media(max-width:1190px){header #project,header #notice{display:none}}
+@media(max-width:930px){#rev .cols{grid-template-columns:1fr}#revPane{padding:0 12px 18px}#rev .rt{padding:9px}header{overflow-x:auto;white-space:nowrap}}
+@media(max-width:690px){#rev .grid{display:flex;flex-direction:column}#rev .nav{max-height:30vh}#rev .tools{position:static}#rev .filters{padding:6px}#rev .filters input{width:45%}#rev .rt small{display:none}}
 </style>
-<header><b>砚舟　<span class=dim>作者审阅</span></b><span id=project>原工程 · 本地</span><span id=notice></span><select id=view onchange="layout(this.value)"><option value=both>左右对照</option><option value=only>只看 PDF</option><option value=writing>只看正文</option></select><button onclick="reloadPage()">重读</button><a id=pdf hidden target=_blank rel=noopener>单独打开 ↗</a><button class=solid id=log onclick="notes()">给 AI 的记录</button><button onclick="switchDesk()">切换项目</button></header>
+<header><b>砚舟　<span class=dim>作者审阅</span></b><span id=project>原工程 · 本地</span><span id=notice></span><select id=view onchange="layout(this.value)"><option value=both>左右对照</option><option value=only>只看 PDF</option><option value=writing>只看正文</option></select><button onclick="reloadPage()">重读</button><a id=pdf hidden target=_blank rel=noopener>单独打开 ↗</a><button id="revBtn" onclick="revisions.open()">修改对照</button><button id=log onclick="notes()">给 AI 的记录</button><button onclick="switchDesk()">切换项目</button></header>
 <main class=both><aside><input type=search id=find placeholder="在本章中查找…" oninput="findText()"><div id=hits></div><hr><div id=chapters></div></aside><section id=pane><article><div id=file></div><h1 id=title></h1><div id=warn></div><small>点击正文直接修改，停笔自动保存，切换段落无需确认。浅绿色标记保留原公式和引用。</small><div id=body></div></article></section><section id=proof><div id=bar><span id=origin>编译稿</span><button onclick="goto(+$('pg').value-1)">‹</button><input type=number min=1 id=pg value=1 onchange="goto(+this.value)"><span id=total></span><button onclick="goto(+$('pg').value+1)">›</button><button onclick="shift(-.2)">−</button><button onclick="shift(.2)">＋</button><button id=pickBtn onclick="$('pick').click()">选 PDF</button><input hidden id=pick type=file accept="application/pdf"></div><button hidden id=build style="color:#21665b"></button><pre hidden id=errorlog style="max-height:170px;overflow:auto;white-space:pre-wrap"></pre><div hidden id=liveText style="padding:14px;background:#f5fcf6;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-word"></div><div id=state></div><div id=pages></div></section></main>
 <dialog id=modal><div id=box></div><div id=err></div></dialog><div id=msg></div>
 <script>
@@ -228,7 +285,7 @@ function showDiff(a,b){
  let render=(s,t)=>esc(s.slice(0,l))+'<'+t+'>'+esc(s.slice(l,s.length-r))+'</'+t+'>'+esc(s.slice(s.length-r))
  return '<div class=diff>'+render(a,'del')+'</div><div class=diff>'+render(b,'ins')+'</div>'
 }
-function counter(){$('log').textContent='交接与审阅 · '+events.filter(pending).length}
+function counter(){$('revBtn').textContent='修改对照 · '+revisions.count();$('log').textContent='交接与审阅 · '+events.filter(pending).length}
 async function notes(){if(!await leave())return;
  await historyRead();counter();changed=false;$('box').oninput=null
  openBox(head('交接与审阅')+'<button class=solid onclick="digest()">生成新对话摘要并复制入口</button>'+'<p class=dim>只交接选中的一条。点“复制交接”后，在已打开同一项目的 Codex 对话中粘贴。'+(demo?'演示项目可直接模拟回稿。':'')+'</p>'+(!events.length?'<h3>还没有手改记录</h3>点击正文段落，可以只留意见，也可以亲自改写。':'')+events.map((e,i)=>'<hr><small>'+new Date(Number(e.id.slice(0,13))).toLocaleString()+'　'+esc(e.file)+' · L'+Number(e.line)+'</small><h3>'+esc(e.kind)+'　'+(pending(e)?'· 待交接':'')+'</h3>'+(e.before!==e.after?showDiff(e.before,e.after):'<div class=code>'+esc(e.after)+'</div>')+'<div class=reason>'+esc(e.note)+'</div><div class=row>'+(pending(e)?'<button class=solid onclick="handoff('+i+')">复制交接</button>'+(e.kind==='交给 AI'?'<button onclick="review('+i+')">检查回稿</button>':'')+'<button onclick="closeEntry('+i+')">归档</button>':'')+(e.after!==e.before&&!events.some(x=>x.parent===e.id&&x.kind==='撤销')?'<button onclick="undo('+i+')">撤销这次修改</button>':'')+'</div>').join(''))
@@ -374,6 +431,163 @@ function sampleFolder(){
  function get(n,c,create){if(!map.has(n)){if(!create)throw new DOMException('missing','NotFoundError');map.set(n,c())}return map.get(n)}
  return {getDirectoryHandle(n,o={}){return get(n,sampleFolder,o.create)},getFileHandle(n,o={}){return get(n,()=>{let f=new File([],n);return {getFile:()=>f,createWritable(){let data;return{write(v){data=v},close(){f=new File([data],n)},async abort(){}}}}},o.create)},keys:()=>map.keys(),async removeEntry(n){map.delete(n)}}
 }
+
+// Read-only comparison. Never replace the original event stream with groups.
+const revisions=(()=>{
+ const modal=document.createElement('dialog'),zoom=document.createElement('dialog')
+ modal.id='rev';zoom.id='revZoom';document.body.append(modal,zoom)
+ modal.innerHTML='<div class="rt"><b>修改对照</b><small id="revCount"></small><span class="fill"></span><button id="revRefresh">刷新当前稿</button><button id="revLog">交接与审阅</button><button id="revClose">关闭 ×</button></div><div class="grid"><div class="nav"><div class="filters"><input type="search" id="revSearch" placeholder="搜索意见、原文或当前稿"><select aria-label="章节" id="revChapter"></select><select aria-label="修改状态" id="revStatus"><option value="">全部状态</option><option value="0">有变化</option><option value="1">无变化</option><option value="2">待定位</option></select><small id="revFound"></small></div><div id="revList"></div></div><div id="revPane"></div></div>'
+ let groups=[],shown=[],selected=0,highlight=true,src=false,stack=false,epoch=0
+ const day=e=>new Date(+e.id.slice(0,13)).toLocaleString('zh-CN',{hour12:false})
+ const name=file=>{let it=idx.items.find(x=>x.file===file);return it?.num?'第 '+it.num+' 章':it?.title||file.split('/').pop()}
+ const label=s=>s.match(/\\label\{([^}]+)\}/)?.[1]
+ const group=()=>{
+   let out=[],recent=new Map()
+   for(let e of [...events].reverse()){
+    if(!e.file||!Number(e.line)||e.parent||!['交给 AI','作者修改','保留原意','写作偏好'].includes(e.kind))continue
+    let key=JSON.stringify([e.file,e.line,e.kind]),g=recent.get(key)
+    if(!g||g.last.after!==e.before||Number(e.id.slice(0,13))-Number(g.last.id.slice(0,13))>900000){
+      g={file:e.file,line:e.line,first:e,records:[],note:''};out.push(g);recent.set(key,g)
+    }
+    g.records.push(e);g.last=e;if(e.note?.trim())g.note=e.note.trim()
+   }
+   return out.sort((a,b)=>b.last.id.localeCompare(a.last.id))
+ }
+ function pairs(s){let t=s.replace(/\s/g,''),r=new Set();for(let i=1;i<t.length;i++)r.add(t.slice(i-1,i+1));return r}
+ function locate(g,blocks){
+   let s=g.last.after,tag=label(s),same=blocks.find(b=>b.line===g.line)
+   if(tag){let hits=blocks.filter(b=>label(b.raw)===tag);if(hits.length===1)return [hits[0],'图表标签'];if(/^\\begin/.test(s))return []}
+   if(same?.raw===s)return [same,'原文一致']
+   let hits=blocks.filter(b=>b.raw===s)
+   if(hits.length===1)return [hits[0],'原文匹配']
+   if(!s.trim())return []
+   let a=pairs(s),rank=[]
+   for(let b of blocks){
+     if(b.raw.length>Math.max(200,s.length*5))continue
+     let z=b.bigrams??=pairs(b.raw),n=0
+     for(let t of a)if(z.has(t))n++
+     rank.push({b,v:2*n/(a.size+z.size||1)})
+   }
+   rank.sort((x,y)=>y.v-x.v)
+   let top=rank[0],next=rank[1]?.v||0
+   let local=rank.find(r=>r.b===same)?.v||0
+   if(same&&local>=.18&&local+.10>=(top?.v||0))return [same,'原行与内容匹配']
+   if(top&&top.v>=.48&&top.v-next>.12)return [top.b,top.b===same?'同一行':'相似段落']
+   if(same&&local>=.12&&top?.b===same)return [same,'按原行号 · 请核对']
+   return []
+ }
+ const pretty=s=>s.replace(/\\(?:cite|eqref|ref)\{[^}]*\}/g,badge).replace(/~/g,' ').replace(/\\%/g,'%')
+ // LCS for Chinese characters, with bounded memory for long TeX blocks.
+ function diff(x,y){
+   let a=Array.from(x),b=Array.from(y),m=a.length,n=b.length
+   if(!highlight||x===y||m*n>1600000||m+n>10000)return [esc(x),esc(y)]
+   let table=Array.from({length:m+1},()=>new Uint16Array(n+1))
+   for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)table[i][j]=a[i]===b[j]?1+table[i+1][j+1]:Math.max(table[i+1][j],table[i][j+1])
+   let i=0,j=0,aa=[],bb=[]
+   while(i<m&&j<n){if(a[i]===b[j]){aa[i++]=bb[j++]=true}else if(table[i+1][j]>=table[i][j+1])i++;else j++}
+   function paint(t,keep,cls){
+    let html='',start=0
+    for(let i=0;i<t.length;){let k=i;while(i<t.length&&keep[k]===keep[i])i++
+     if(keep[k]&&(i-k>=3||k===0||i===t.length)){if(k>start)html+='<span class="'+cls+'">'+esc(t.slice(start,k).join(''))+'</span>';html+=esc(t.slice(k,i).join(''));start=i}
+    }
+    return html+(start<t.length?'<span class="'+cls+'">'+esc(t.slice(start).join(''))+'</span>':'')
+   }
+   return [paint(a,aa,'minus'),paint(b,bb,'plus')]
+ }
+ function imagePath(raw){
+   let f=raw.match(/\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}/)?.[1]
+   if(!f||!/\.(pdf|png)$/i.test(f))return
+   let p=resolve(main,f);return p?.replace(/\.(pdf|png)\.tex$/i,'.png')
+ }
+ async function shot(el,raw,g,old){
+   let path=imagePath(raw);if(!path||!nativeMode)return
+   try{
+    let data=await rpc('figure',{path,value:old?g.file:null,expected:old?g.first.before:null})
+    if(!data||!el.isConnected)return
+    let b=document.createElement('button'),img=new Image()
+    b.className='shot';b.title='点击放大';img.alt=old?'原图预览':'当前图预览'
+    img.src='data:image/png;base64,'+data.png
+    b.append(img);let hint=document.createElement('small');hint.textContent=(data.archive?'改前备份':old?'原引用路径 · 非历史快照':'当前配图')+' · 点击放大';b.append(hint);el.prepend(b)
+    b.onclick=()=>{zoom.innerHTML='<button>关闭放大图 ×</button>';zoom.append(img.cloneNode());zoom.onclick=()=>zoom.close();zoom.showModal()}
+   }catch(e){console.warn('配图未加载：',e.message)}
+ }
+ function filter(reset=false){
+   const q=$('revSearch').value.trim().toLowerCase(),f=$('revChapter').value,t=$('revStatus').value
+   shown=groups.map((g,i)=>i).filter(i=>{let g=groups[i];return (!f||g.file===f)&&(!t||String(g.state)===t)&&(!q||[g.note,g.first.before,g.last.after,g.now?.raw,g.file].join(' ').toLowerCase().includes(q))})
+   if(reset||!shown.includes(selected))selected=shown[0]
+   $('revFound').textContent='显示 '+shown.length+' / '+groups.length+' 处 · 最近修改在前'
+   $('revList').innerHTML=shown.map(i=>{
+    let g=groups[i],topic=g.now?.desc||g.first.before.replace(/\\[a-z]+/gi,'').trim()
+    return '<button data-i="'+i+'"><div class="rh" style="padding:0;background:none;border:0;gap:4px"><small class="fill">'+esc(name(g.file))+' · L'+Number(g.line)+'</small><span class="pill p'+g.state+'">'+['有变化','无变化','待定位'][g.state]+'</span></div><strong>'+esc(topic.slice(0,65))+'</strong><span class="cut">'+esc(g.note||g.last.kind)+'</span></button>'
+   }).join('')||'<div class="empty">没有匹配的记录</div>'
+   render()
+ }
+ function render(){
+   let g=groups[selected],pane=$('revPane'),pos=shown.indexOf(selected)
+   for(let b of $('revList').children)b.classList.toggle('on',b.dataset.i===String(selected))
+   $('revList').querySelector('.on')?.scrollIntoView({block:'nearest'})
+   pane.scrollTop=0
+   if(!g){pane.innerHTML='<div class="empty">没有可对照的段落。修改正文或保存意见后，再打开这里查看。</div>';return}
+   let raw=g.first.before,now=g.now?.raw,figure=/^\\begin\{figure/.test(raw.trim()),code=src||figure
+   let [left,right]=now!==undefined?diff(code?raw:pretty(raw),code?now:pretty(now)):[esc(raw),'']
+   const body=(html,old)=>'<div class="panel"><div class="rh '+(old?'':'now')+'"><b class="fill">'+(old?'修改前':'当前稿')+'</b><small>'+(old?'原始记录 · L'+Number(g.line):g.now?esc(g.match)+' · L'+Number(g.now.line):'未匹配')+'</small></div><div id="'+(old?'revOld':'revNew')+'">'+(figure?'<details><summary>查看图表源码</summary>':'')+'<div class="rbody '+(code?'tex':'')+'">'+html+'</div>'+(figure?'</details>':'')+'</div></div>'
+   pane.innerHTML='<div class="tools"><button id="revPrev" '+(pos===0?'disabled':'')+'>‹ 上一处</button><small>'+(pos+1)+' / '+shown.length+'</small><button id="revNext" '+(pos===shown.length-1?'disabled':'')+'>下一处 ›</button><span class="fill"></span><label><input type="checkbox" id="revHigh" '+(highlight?'checked':'')+'>高亮差异</label><button id="revSrc">'+(src?'阅读模式':'TeX 源码')+'</button><button id="revStack">'+(stack?'左右对照':'上下对照')+'</button><button class="primary" id="revGo" '+(!g.now?'disabled':'')+'>定位正文 ↗</button></div>'+
+   '<div class="note"><b>我的修改意见</b>　<small>'+esc(name(g.file))+' · '+esc(day(g.last))+'</small><div>'+esc(g.note||'本次仅修改正文，未填写意见。')+'</div></div>'+
+   '<div class="cols '+(stack?'wide':'')+'">'+body(left,true)+body(g.now?right:'未可靠定位到当前段落。请在正文中核对文件和行号。',false)+'</div>'+
+   (g.first.before!==g.last.after?'<details><summary>查看我的手改稿</summary><div class="rbody">'+esc(g.last.after)+'</div></details>':'')+
+   '<details><summary>保存历史 · '+g.records.length+' 条　<small>'+esc(g.file)+'</small></summary><div id="revHistory"></div></details>'
+   $('revHistory').parentElement.ontoggle=e=>{if(e.target.open)$('revHistory').innerHTML=[...g.records].reverse().map(r=>'<div class="timeline"><small>'+esc(day(r))+' · '+esc(r.kind)+'</small><div>'+esc(r.note||'无批注')+'</div>'+(r.before!==r.after?'<details><summary>正文改动</summary>'+diff(r.before,r.after).join('<hr>')+'</details>':'')+'</div>').join('')}
+   if(figure&&src)for(let id of ['revOld','revNew'])$(id).querySelector('details').open=true
+   if(figure){shot($('revOld'),raw,g,true);if(g.now)shot($('revNew'),now,g,false)}
+   $('revPrev').onclick=()=>move(-1);$('revNext').onclick=()=>move(1)
+   $('revSrc').onclick=()=>{src=!src;render()};$('revStack').onclick=()=>{stack=!stack;render()}
+   $('revHigh').onchange=e=>{highlight=e.target.checked;render()}
+   $('revGo').onclick=async()=>{let n=idx.items.findIndex(x=>x.file===g.file);if(n<0)return;modal.close();if($('view').value==='only'){$('view').value='both';layout('both')}await load(n,g.now.line)}
+ }
+ function move(delta){let i=shown[shown.indexOf(selected)+delta];if(i!=null){selected=i;render()}}
+ async function open(){
+   if(!await leave())return
+   if(!modal.open)modal.showModal()
+   let token=++epoch,old=groups[selected]?.first.id
+   $('revPane').innerHTML='<div class="empty">正在读取修改记录与当前正文…</div>';$('revList').innerHTML=''
+   $('revRefresh').disabled=true
+   try{
+    await historyRead();counter()
+    let files=new Map(),next=group()
+    for(let g of next){
+      if(!files.has(g.file)){
+       let x=idx.items.some(c=>c.file===g.file)?await read(g.file,true):null
+       files.set(g.file,x?parse(x.str).filter(b=>b.raw):[])
+      }
+      ;[g.now,g.match]=locate(g,files.get(g.file))
+      g.state=!g.now?2:g.first.before===g.now.raw?1:0
+    }
+    if(token!==epoch)return
+    for(let g of next){
+     if(g.now)continue
+     let here=files.get(g.file).find(b=>b.line===g.line)
+     if(!here||here.card||here.raw.length<20)continue
+     let near=next.filter(x=>x.file===g.file&&x.line!==g.line&&Math.abs(x.line-g.line)<=6&&x.now?.line===x.line)
+     let context=near.length>=2&&near.some(x=>Math.abs(x.line-g.line)<=2)
+     if(context&&g.first.before.slice(0,2)===here.raw.slice(0,2)){
+      g.now=here;g.match='相邻段落定位 · 请核对';g.state=g.first.before===here.raw?1:0
+     }
+    }
+    groups=next;selected=groups.findIndex(g=>g.first.id===old)
+    let f=$('revChapter'),v=f.value
+    f.innerHTML='<option value="">全部章节</option>'+[...files.keys()].map(k=>'<option value="'+esc(k)+'">'+esc(name(k))+'</option>').join('')
+    f.value=files.has(v)?v:''
+    $('revCount').textContent=events.length+' 条记录 · '+groups.length+' 处对照 · '+groups.filter(g=>g.state===0).length+' 处有变化'
+    filter()
+   }catch(e){$('revPane').textContent='无法读取对照：'+e.message}finally{$('revRefresh').disabled=false}
+ }
+ $('revSearch').oninput=$('revChapter').onchange=$('revStatus').onchange=()=>filter(true)
+ $('revList').onclick=e=>{let b=e.target.closest('[data-i]');if(b){selected=+b.dataset.i;render()}}
+ $('revClose').onclick=()=>modal.close();$('revLog').onclick=()=>{modal.close();notes()}
+ $('revRefresh').onclick=open
+ modal.onkeydown=e=>{if(!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}
+ return {open,count:()=>group().length}
+})()
 
 const nativeMode=location.protocol==='http:'&&location.hostname==='127.0.0.1'
 let previewTime=0,saveTimer,buildingTimer,saveJob,compose=false,currentVersion=-1,unlocked=false,stamp=0,requested=0

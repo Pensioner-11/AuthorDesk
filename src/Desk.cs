@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -68,6 +68,19 @@ class AuthorDesk {
  if(q.op=="last"){if(q.path!=last&&q.path.EndsWith(".tex")){last=q.path;Atomic(stateFile,last);}return true;}
  if(q.op=="list")return Directory.Exists(log)?Directory.GetFiles(log,"*.json").Select(z=>Path.GetFileName(z)).ToArray():new string[0];
  string f=Safe(q.path);bool record=Path.GetDirectoryName(f).Equals(log,StringComparison.OrdinalIgnoreCase);
+ if(q.op=="figure"){
+ if(!q.path.StartsWith("03_图表/",StringComparison.Ordinal)||!q.path.EndsWith(".png",StringComparison.OrdinalIgnoreCase))return null;
+ bool archive=false;
+ if(!String.IsNullOrEmpty(q.expected)&&q.expected.Length<50000&&q.value!=null&&q.value.StartsWith("02_正文/")&&q.value.EndsWith(".tex")){
+ var history=Safe("06_审查");
+ if(Directory.Exists(history))foreach(string versionDir in Directory.GetDirectories(history,"AuthorDesk_v*").OrderByDescending(x=>x)){
+ string prefix="06_审查/"+Path.GetFileName(versionDir)+"/改前/";
+ string prior=Safe(prefix+q.value),png=Safe(prefix+q.path);
+ if(File.Exists(prior)&&File.Exists(png)&&new FileInfo(prior).Length<4000000&&File.ReadAllText(prior,utf).Replace("\r\n","\n").Contains(q.expected.Replace("\r\n","\n"))){f=png;archive=true;break;}
+ }}
+ if(!File.Exists(f)||new FileInfo(f).Length>5400000)return null;
+ return new{png=Convert.ToBase64String(File.ReadAllBytes(f)),archive};}
+
  if(q.op=="read"){
  if(!Regex.IsMatch(f,record?@"\.json$|作者交接摘要\.md$":@"\.(tex|aux|toc)$",RegexOptions.IgnoreCase))throw new Exception("不支持的类型");
  if(!File.Exists(f))return null;
